@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Login Helper",
+  "version": "1.0.0",
+  "description": "사용자가 저장한 로그인 정보를 현재 페이지 폼에 채워주는 보조 확장 프로그램",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
