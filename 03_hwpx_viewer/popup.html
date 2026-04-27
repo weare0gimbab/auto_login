@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HWPX Viewer</title>
+    <style>
+      body {
+        width: 420px;
+        min-height: 500px;
+        padding: 14px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 18px;
+      }
+
+      input {
+        margin-bottom: 12px;
+      }
+
+      #status {
+        margin: 8px 0;
+        font-size: 13px;
+        color: #555;
+      }
+
+      #viewer {
+        white-space: pre-wrap;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+        height: 380px;
+        overflow-y: auto;
+        background: #fafafa;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>HWPX Viewer</h2>
+
+    <input id="fileInput" type="file" accept=".hwpx" />
+    <div id="status">HWPX 파일을 선택하세요.</div>
+    <div id="viewer">문서 내용이 여기에 표시됩니다.</div>
+
+    <script src="lib/jszip.min.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

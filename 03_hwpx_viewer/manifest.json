@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "HWPX Viewer",
+  "version": "1.0.0",
+  "description": "HWPX 파일을 브라우저에서 간단히 미리보는 크롬 확장 프로그램",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}
