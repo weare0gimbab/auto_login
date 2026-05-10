@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <title>채팅</title>
+  </head>
+  <body>
+    <ul id="messages"></ul>
+
+    <input id="input" autocomplete="off" />
+    <button onclick="send()">전송</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+
+      function send() {
+        const input = document.getElementById("input");
+        socket.emit("chat message", input.value);
+        input.value = "";
+      }
+
+      socket.on("chat message", (msg) => {
+        const li = document.createElement("li");
+        li.textContent = msg;
+        document.getElementById("messages").appendChild(li);
+      });
+    </script>
+  </body>
+</html>
