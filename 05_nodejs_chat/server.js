@@ -12,7 +12,10 @@ io.on("connection", (socket) => {
   console.log("사용자 연결됨");
 
   socket.on("chat message", (msg) => {
-    io.emit("chat message", msg); // 모든 사람에게 전송
+    io.emit("chat message", `${socket.id}: ${msg}`);
+    console.log("메시지 받음:", msg);
+
+    io.emit("chat message", msg);
   });
 
   socket.on("disconnect", () => {
